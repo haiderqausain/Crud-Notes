@@ -1,0 +1,501 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #0f0e17;
+  --secondary-color: #1a1625;
+  --accent-color: #7f5af0;
+  --accent-secondary: #ff6b9d;
+  --accent-glow: rgba(127, 90, 240, 0.4);
+  --text-primary: #fffffe;
+  --text-secondary: #94a1b2;
+  --surface: #16141f;
+  --surface-hover: #1f1d2b;
+  --border-color: rgba(127, 90, 240, 0.3);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--primary-color);
+  overflow-x: hidden;
+  position: relative;
+  color: var(--text-primary);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(127, 90, 240, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 107, 157, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(90, 240, 255, 0.08) 0%, transparent 60%);
+  animation: gradientShift 20s ease infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(10px, 15px) rotate(3deg);
+  }
+  66% {
+    transform: translate(-10px, 10px) rotate(-3deg);
+  }
+}
+
+.container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+
+.box {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  gap: 1.75rem;
+  background: var(--secondary-color);
+  width: 100%;
+  max-width: 650px;
+  padding: 3rem 2.5rem;
+  border-radius: 2rem;
+  border: 2px solid var(--border-color);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 80px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  position: relative;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 25px 70px rgba(0, 0, 0, 0.6),
+    0 0 100px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.box::before,
+.box::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--accent-color);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.box::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 2rem 0 0 0;
+}
+
+.box::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 2rem 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.heading {
+  width: 100%;
+  animation: fadeIn 0.8s ease-out 0.2s backwards;
+}
+
+.heading h1 {
+  color: var(--text-primary);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 0%, var(--accent-color) 50%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.heading h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  border-radius: 2px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.note-app {
+  width: 100%;
+  animation: fadeIn 0.8s ease-out 0.4s backwards;
+}
+
+#Message {
+  background: var(--surface);
+  color: var(--text-primary);
+  width: 100%;
+  min-height: 200px;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  border: 2px solid rgba(127, 90, 240, 0.2);
+  font-size: 1rem;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    inset 0 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 0 0 var(--accent-glow);
+}
+
+#Message::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+#Message:focus {
+  border-color: var(--accent-color);
+  background: var(--surface-hover);
+  box-shadow: 
+    inset 0 2px 8px rgba(0, 0, 0, 0.3),
+    0 0 0 4px var(--accent-glow);
+  transform: scale(1.01);
+}
+
+.footer {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  animation: fadeIn 0.8s ease-out 0.6s backwards;
+}
+
+.footer button {
+  flex: 1;
+  padding: 0.9rem 2rem;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.footer button:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.footer button:active {
+  transform: scale(0.97);
+}
+
+.footer button:first-child {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #9d6fff 100%);
+  color: var(--text-primary);
+  box-shadow: 
+    0 4px 15px rgba(127, 90, 240, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.footer button:first-child:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 25px rgba(127, 90, 240, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.footer button:last-child {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--border-color);
+}
+
+.footer button:last-child:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-color);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 25px rgba(127, 90, 240, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.notes-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  animation: fadeIn 0.8s ease-out 0.8s backwards;
+}
+
+.notes-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.notes-container::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: 10px;
+}
+
+.notes-container::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.notes-container::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+
+
+.save-note-item {
+  background: var(--surface);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+  border: 2px solid rgba(127, 90, 240, 0.15);
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: slideIn 0.4s ease-out;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.save-note-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-color);
+  transform: translateX(5px);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.note-text {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  flex: 1;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.no-notes {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.saving-btn {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.saving-btn button {
+  padding: 0.6rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.saving-btn button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+.saving-btn button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.saving-btn button:first-child {
+  background: linear-gradient(135deg, #5af078 0%, #2dd45d 100%);
+  color: #0f0e17;
+  box-shadow: 0 3px 12px rgba(90, 240, 120, 0.3);
+}
+
+.saving-btn button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(90, 240, 120, 0.5);
+}
+
+.saving-btn button:last-child {
+  background: linear-gradient(135deg, #ff6b9d 0%, #ee4b7a 100%);
+  color: var(--text-primary);
+  box-shadow: 0 3px 12px rgba(255, 107, 157, 0.3);
+}
+
+.saving-btn button:last-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 107, 157, 0.5);
+}
+
+.saving-btn button:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .box {
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .heading h1 {
+    font-size: 2rem;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+
+  .footer button {
+    width: 100%;
+  }
+
+  .save-note-item {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .saving-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .notes-container {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading h1 {
+    font-size: 1.75rem;
+  }
+
+  #Message {
+    min-height: 150px;
+  }
+
+  .save-note-item {
+    padding: 1rem;
+  }
+
+  .saving-btn button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+}
